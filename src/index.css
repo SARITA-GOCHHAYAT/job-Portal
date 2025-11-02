@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Glassmorphism & Theme ---------- */
+:root{
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+  --glass-strong: rgba(255,255,255,0.10);
+  --accent-1: linear-gradient(135deg,#6ee7b7 0%, #60a5fa 50%, #a78bfa 100%);
+}
+
+/* page background gradient */
+body{
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(167,139,250,0.12), transparent 10%),
+              radial-gradient(1000px 500px at 90% 90%, rgba(96,165,250,0.08), transparent 10%),
+              #0b1020;
+  -webkit-font-smoothing:antialiased;
+  color: #e6eef8;
+}
+
+/* glass container utility (use alongside Tailwind classes) */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.02));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+}
+
+/* soft card highlight */
+.card-glow {
+  box-shadow: 0 6px 28px rgba(99,102,241,0.08), inset 0 1px 0 rgba(255,255,255,0.02);
+  border-radius: 14px;
+}
+
+/* accent heading */
+.heading-accent {
+  background: linear-gradient(90deg,#60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* subtle fade/translate animation helper */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeUp {
+  animation: fadeUp 420ms cubic-bezier(.2,.9,.3,1) both;
+}
